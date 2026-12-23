@@ -2,16 +2,23 @@
 <html lang="ne">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>दैनिक स्तोत्र पाठ</title>
+<meta name="description" content="ॐ नमः शिवाय — शिव-इष्ट केन्द्रित नित्य साधनाका लागि दैनिक स्तोत्र पाठ।">
+<link rel="canonical" href="https://stotra.sarojbaral.com.np/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stotra.sarojbaral.com.np/">
+<meta property="og:title" content="दैनिक स्तोत्र पाठ">
+<meta property="og:description" content="शिव-इष्ट केन्द्रित नित्य साधना">
+<meta property="og:image" content="https://stotra.sarojbaral.com.np/icon/icon-512.png">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="स्तोत्र">
 <meta name="theme-color" content="#8B1A1A">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon/icon-192.png">
 <script>function bannerFallback(i,c){i.parentElement.style.background=c;i.style.display="none";}</script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
@@ -68,7 +75,7 @@ const tabsData = [
   /* २. सूर्य प्रार्थना */
   { key: 'surya', icon: '☀️', label: 'सूर्य', fs: '1.40rem' },
   /* ३. विष्णु स्तुति */
-  { key: 'vishnu', icon: '𖣐', label: 'विष्णु', fs: '1.30rem' },
+  { key: 'vishnu', icon: '🪷', label: 'विष्णु', fs: '1.30rem' },
   /* ४. पार्वती / शक्ति स्तुति */
   { key: 'devi-prarthana', icon: '🌺', label: 'देवी प्रार्थना', fs: '1.40rem' },
   /* ५. मुख्य शिव आराधना (शिव-गुरु वन्दनाबाट सुरु) */
@@ -95,7 +102,7 @@ const shlokasData = [
     tab: 'shivaguru',
     id: 'shivaguru-3',
     title: 'शिव-गुरु वन्दना',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     text: `<span class="om">ॐ</span> नमः शिवाय गुरवे, सच्चिदानन्द मूर्तये।
         निष्प्रपञ्चाय शान्ताय, निरालम्बाय तेजसे॥
 
@@ -109,16 +116,16 @@ const shlokasData = [
     tab: 'shivaguru',
     id: 'shivaguru-4',
     title: 'गुरु मन्त्र',
-    image: 'deity-photo/mahadev.png',
-    text: `गुरु ब्रह्मा गुरु विष्णु गुरुदेवो महेश्वरः।
-    गुरु साक्षात् परब्रह्म तस्मै श्री गुरवे नमः॥`
+    image: 'deity-photo/mahadev.webp',
+    text: `गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः।
+    गुरुः साक्षात् परब्रह्म तस्मै श्री गुरवे नमः॥`
   },,
   {
     tab: 'shivaguru',
     id: 'shivaguru-5',
     title: 'त्वमेव माता',
     fsMobile: '1.25rem',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     text: `त्वमेव माता च पिता त्वमेव,त्वमेव बन्धुश्च सखा त्वमेव
 त्वमेव विद्या द्रविणम् त्वमेव, त्वमेव सर्वम् मम देव देव॥`
   },,
@@ -126,13 +133,13 @@ const shlokasData = [
     tab: 'shivaguru',
     id: 'shivaguru-1',
     title: 'स्वस्तिवाचन',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     bannerTitle: '🔱 ॐ नमः शिवाय • ॐ गुरवे नमः',
     fallback: '#1a0a2a',
     alt: 'Shiva',
     fs: '1.5rem',
     fsMobile: '1.25rem',
-    text: `<span class="om">   हरि: ॐ</span>
+    text: `<span class="om">   हरिः ॐ</span>
 स्वस्ति न इन्द्रो वृद्धश्रवाः स्वस्ति नः पूषा विश्ववेदाः ।
 स्वस्ति नस्तार्क्ष्यो अरिष्टनेमिः स्वस्ति नो बृहस्पतिर्दधातु॥
 <span class="shanti-tag">ॐ शान्तिः शान्तिः शान्तिः</span>`
@@ -141,7 +148,7 @@ const shlokasData = [
     tab: 'shivaguru',
     id: 'shivaguru-2',
     title: 'शिवमंगल',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     text: `<span class="om">ॐ</span> नमः शम्भवाय च मयोभवाय च।
       नमः शङ्कराय च मयस्कराय च।
           नमः शिवाय च शिवतराय च॥
@@ -151,15 +158,15 @@ const shlokasData = [
     tab: 'shivaguru',
     id: 'shivaguru-0',
     title: 'गुरु मंगल',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     text: `मंगलम भगवान शंभू , मंगलम वृषभध्वजः ।
-मंगलम पार्वतीनाथो, मंगलाय तनो हरः ॥`
+मंगलम पार्वतीनाथो, मङ्गलायतनो हरः ॥`
   },,
   {
     tab: 'ganesh',
     id: 'ganesh-1',
     title: 'गजाननं भूतगणादि सेवितं',
-    image: 'deity-photo/ganesh.png',
+    image: 'deity-photo/ganesh.webp',
     bannerTitle: '🐘 श्री गणेशाय नमः',
     fallback: '#4a1a00',
     alt: 'Ganesha',
@@ -172,7 +179,7 @@ const shlokasData = [
     tab: 'ganesh',
     id: 'ganesh-2',
     title: 'विघ्ननाशक मंत्र',
-    image: 'deity-photo/ganesh.png',
+    image: 'deity-photo/ganesh.webp',
     text: `वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।
           निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥`
   },,
@@ -180,7 +187,7 @@ const shlokasData = [
     tab: 'ganesh',
     id: 'ganesh-3',
     title: 'विघ्ननाशक स्तुति',
-    image: 'deity-photo/ganesh.png',
+    image: 'deity-photo/ganesh.webp',
     text: `शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम्।
           प्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये॥`
   },,
@@ -188,15 +195,15 @@ const shlokasData = [
     tab: 'ganesh',
     id: 'ganesh-4',
     title: 'संकट नाशक स्तोत्र',
-    image: 'deity-photo/ganesh.png',
+    image: 'deity-photo/ganesh.webp',
     text: `प्रणम्य शिरसा देवं गौरीपुत्र विनायकम् ।
-    भक्तावासं स्मरेन्नित्यायुष्कामार्थसिद्धये ॥१॥
+    भक्तावासं स्मरेन्नित्यमायुःकामार्थसिद्धये ॥१॥
 
 प्रथमं वक्रतुण्डं च एकदन्तं द्वितीयकम् ।
     तृतीयं कृष्णपिङ्गाक्षं गजवक्त्रं चतुर्थकम् ॥२॥
 
 लम्बोदरं पञ्चमं च षष्ठं विकटमेव च ।
-    सप्तमं विघ्नराजं च धूम्रवर्ण तथाष्टमम् ॥३॥
+    सप्तमं विघ्नराजं च धूम्रवर्णं तथाष्टमम् ॥३॥
 
 नवमं भालचन्द्रं च दशमं तु विनायकम् ।
     एकादशं गणपतिं द्वादशं तु गजाननम् ॥४॥
@@ -219,7 +226,7 @@ const shlokasData = [
     tab: 'surya',
     id: 'surya-1',
     title: 'श्रीसूर्यमण्डलाष्टकम्',
-    image: 'deity-photo/surya.png',
+    image: 'deity-photo/surya.webp',
     bannerTitle: '☀️ ॐ आदित्याय नमः',
     fallback: '#3a2000',
     alt: 'Surya',
@@ -232,7 +239,7 @@ const shlokasData = [
     tab: 'surya',
     id: 'surya-2',
     title: 'सूर्याष्टकम्',
-    image: 'deity-photo/surya.png',
+    image: 'deity-photo/surya.webp',
     fsMobile: '1.35rem',
     text: `आदिदेव नमस्तुभ्यं प्रसीद मम भास्कर।
     दिवाकर नमस्तुभ्यं प्रभाकर नमोऽस्तु ते॥<span class="verse-num">१॥</span>
@@ -261,7 +268,7 @@ const shlokasData = [
 सूर्याष्टकं पठेन्नित्यं ग्रहपीडाप्रणाशनम् ।
     अपुत्रो लभते पुत्रं दरिद्रो धनवान्भवेत् ॥<span class="verse-num">९॥</span>
 
-आमिशं मधुपानं च यः करोति रवेर्दिने ।
+आमिषं मधुपानं च यः करोति रवेर्दिने ।
     सप्तजन्म भवेद्रोगी प्रतिजन्म दरिद्रता ॥<span class="verse-num">१०॥</span>
 
 स्त्रीतैलमधुमांसानि यस्त्यजेत्तु रवेर्दिने ।
@@ -275,7 +282,7 @@ const shlokasData = [
     tab: 'vishnu',
     id: 'vishnu-1',
     title: 'विष्णु स्तुति',
-    image: 'deity-photo/vishnu.png',
+    image: 'deity-photo/vishnu.webp',
     bannerTitle: '🪷 ॐ विष्णवे नमः',
     fallback: '#001a3a',
     alt: 'Vishnu',
@@ -288,7 +295,7 @@ const shlokasData = [
     tab: 'vishnu',
     id: 'vishnu-2',
     title: 'विष्णु वन्दना',
-    image: 'deity-photo/vishnu.png',
+    image: 'deity-photo/vishnu.webp',
     text: `मूकं करोति वाचालं पङ्गुं लङ्घयते गिरिम्।
 यत्कृपा तमहं वन्दे परमानन्द माधवम्॥
 व्यासाय विष्णुरूपाय व्यासरूपाय विष्णवे।
@@ -298,7 +305,7 @@ const shlokasData = [
     tab: 'vishnu',
     id: 'vishnu-3',
     title: 'विष्णु ध्यान श्लोक',
-    image: 'deity-photo/vishnu.png',
+    image: 'deity-photo/vishnu.webp',
     text: `शान्ताकारं भुजगशयनं पद्मनाभं सुरेशं
 विश्वाधारं गगनसदृशं मेघवर्णं शुभाङ्गम्।
 लक्ष्मीकान्तं कमलनयनं योगिभिर्ध्यानगम्यं
@@ -310,7 +317,7 @@ const shlokasData = [
     tab: 'shiva',
     id: 'shiva-karpurgouram',
     title: 'कर्पूरगौरं',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     text: `कर्पूरगौरं करुणावतारं संसारसारम् भुजगेन्द्रहारम्।
     सदावसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि॥`
   },
@@ -320,7 +327,7 @@ const shlokasData = [
     tab: 'shiva',
     id: 'shiva-mahamrityunjaya',
     title: 'महामृत्युञ्जय मन्त्रः',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     text: `<span class="om">ॐ</span> त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्।
     उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥`
   },,
@@ -328,8 +335,8 @@ const shlokasData = [
     tab: 'shiva',
     id: 'shiva-1',
     title: 'शिव मानस पूजा स्तोत्रम्',
-    image: 'deity-photo/manas.png',
-    bannerTitle: 'ॐ शंकराय नम:',
+    image: 'deity-photo/manas.webp',
+    bannerTitle: 'ॐ शंकराय नमः',
     fallback: '#1a0a00',
     alt: 'Shiva parvati',
     fs: '1.35rem',
@@ -342,17 +349,17 @@ const shlokasData = [
 सौवर्णे नवरत्न-खण्ड-रचिते पात्रे घृतं पायसं,
 भक्ष्यं पञ्चविधं पयो-दधि-युतं रम्भाफलं पानकम्।
 शाकानाम्-अयुतं जलं रुचिकरं कर्पूरखण्डोज्ज्वलं,
-ताम्बूलं मनसा मया विरचितं भक्त्या प्रभोस्वीकुरु<span class="verse-num">॥</span>
+ताम्बूलं मनसा मया विरचितं भक्त्या प्रभो स्वीकुरु<span class="verse-num">॥२॥</span>
 
 छत्रं चामरयोः युगं व्यजनकं चादर्शकं निर्मलं,
 वीणा-भेरि-मृदङ्ग-काहल-कला गीतं च नृत्यं तथा।
 साष्टाङ्गं प्रणतिः स्तुतिः बहुविधा ह्येतत्समस्तं मया,
-सङ्क्लपेन समर्पितं तवविभो पूजांगृहाणप्रभो<span class="verse-num">॥३॥</span>
+सङ्कल्पेन समर्पितं तवविभो पूजांगृहाणप्रभो<span class="verse-num">॥३॥</span>
 
 आत्मा त्वं गिरिजा मतिः सहचराः प्राणाः शरीरं गृहं,
 पूजा ते विषयोपभोगरचना निद्रा समाधिस्थितिः।
 सञ्चारः पदयोः प्रदक्षिणविधिः स्तोत्राणि सर्वा गिरो,
-यद्घत्कर्म करोमि तत्तदखिलं शम्भो तवाराधनम्<span class="verse-num">॥४॥</span>
+यद्यत्कर्म करोमि तत्तदखिलं शम्भो तवाराधनम्<span class="verse-num">॥४॥</span>
 
 करचरणकृतं वाक्कायजं कर्मजं वा,
 श्रवणनयनजं वा मानसं वापराधम्।
@@ -364,7 +371,7 @@ const shlokasData = [
     tab: 'shiva',
     id: 'shiva-3',
     title: 'पञ्चाक्षर स्तोत्रम्',
-    image: 'deity-photo/panchakshar.png',
+    image: 'deity-photo/panchakshar.webp',
     fallback: '#1a0a2a',
     alt: 'Shiva',
     text: `नागेन्द्रहाराय त्रिलोचनाय
@@ -372,18 +379,18 @@ const shlokasData = [
 नित्याय शुद्धाय दिगम्बराय
       तस्मै <span class="pause">न</span>काराय नमः शिवाय॥<span class="verse-num">१॥</span>
       
-मन्दाकिनी-सललचन्दन-चर्चिताय
+मन्दाकिनी-सलिलचन्दन-चर्चिताय
       नन्दीश्वर-प्रमथनाथ-महेश्वराय।
 मन्दारपुष्प-बहुपुष्प-सुपूजिताय
       तस्मै <span class="pause">म</span>काराय नमः शिवाय॥<span class="verse-num">२॥</span>
       
-शिवाय गौरीवदनाब्जबृन्दा
+शिवाय गौरीवदनाब्जबृन्द-
       सूर्याय दक्षाध्वरनाशकाय।
 श्रीनीलकण्ठाय वृषध्वजाय
       तस्मै <span class="pause">शि</span>काराय नमः शिवाय॥<span class="verse-num">३॥</span>
       
-विशिष्ट-कुम्भोद्भव-गौतमार्य
-      मुनीन्द्र देवार्चिता शेखराय।
+वसिष्ठ-कुम्भोद्भव-गौतमार्य
+      मुनीन्द्र देवार्चितशेखराय।
 चन्द्रार्क-वैश्वानरलोचनाय
       तस्मै <span class="pause">व</span>काराय नमः शिवाय॥<span class="verse-num">४॥</span>
       
@@ -396,10 +403,10 @@ const shlokasData = [
     tab: 'shiva',
     id: 'shiva-4',
     title: 'वन्दे शिवं शङ्करम्',
-    image: 'deity-photo/panchakshar.png',
+    image: 'deity-photo/panchakshar.webp',
     text: `वन्दे शम्भुमुमापतिं सुरगुरुं वन्दे जगत्कारणं,
 वन्दे पन्नगभूषणं मृगधरं वन्दे पशूनां पतिम्।
-वन्दे सूर्यशशाङ्कविह्ननयनं वन्दे मुकुन्दप्रियं,
+वन्दे सूर्यशशाङ्कवह्निनयनं वन्दे मुकुन्दप्रियं,
 वन्दे भक्तजनाश्रयं च वरदं वन्दे शिवं शङ्करम्॥<span class="verse-num">१॥</span>
 
 वन्दे सर्वजगद्धारमतुलं वन्देऽन्धकध्वंसिनं,
@@ -453,7 +460,7 @@ const shlokasData = [
     tab: 'shiva',
     id: 'shiva-5',
     title: 'श्रीरुद्राष्टकम्',
-    image: 'deity-photo/rudrastakam.png',
+    image: 'deity-photo/rudrastakam.webp',
     fallback: '#1a0a2a',
     alt: 'Shiva Nataraja',
     text: `नमामीशमीशान निर्वाणरूपं
@@ -500,7 +507,7 @@ const shlokasData = [
     tab: 'shiva',
     id: 'shiva-6',
     title: 'शिवताण्डवस्तोत्रम्',
-    image: 'deity-photo/tandav.png',
+    image: 'deity-photo/tandav.webp',
     fallback: '#0a001a',
     alt: 'Nataraja',
     fs: '1.48rem',
@@ -532,12 +539,12 @@ const shlokasData = [
 ललाटचत्वरज्वलद्धनञ्जयस्फुलिङ्गभा
     निपीतपञ्चसायकं नमन्निलिम्पनायकम्।
 सुधामयूखलेखया विराजमानशेखरं
-    महाकपालिसम्पदेशिरोजटालमस्तु नः॥<span class="verse-num">६॥</span>
+    महाकपालि सम्पदे शिरोजटालमस्तु नः॥<span class="verse-num">६॥</span>
     
 करालभालपट्टिका धगद्धगद्धगज्ज्वल
-    धनञ्जया हुतीकृत प्रचण्ड पञ्चसायके।
+    धनञ्जयाहुतीकृत प्रचण्ड पञ्चसायके।
 धराधरेंद्रनंदिनी कुचाग्रचित्रपत्रक
-    प्रकल्पनैकशिल्पिनी त्रिलोचनेरतिर्मम<span class="verse-num">७॥</span>
+    प्रकल्पनैकशिल्पिनी त्रिलोचने रतिर्मम<span class="verse-num">॥७॥</span>
 
 नवीनमेघमंडली निरुद्धदुर्धरस्फुर
     त्कुहूनिशीथिनीतमः प्रबन्धबद्धकन्धरः।
@@ -546,12 +553,12 @@ const shlokasData = [
 
 प्रफुल्लनीलपंकज प्रपंचकालिमप्रभा
     वलम्बि-कण्ठ-कन्दली-रुचि-प्रबद्ध-कन्धरम्।।
-स्मरच्छिदं पुरच्छिंद भवच्छिदं मखच्छिदं
+स्मरच्छिदं पुरच्छिदं भवच्छिदं मखच्छिदं
     गजच्छिदांधकच्छिदं तमंतकच्छिदं भजे॥<span class="verse-num">९॥</span>
 
 अखर्वसर्वमंगला कलाकदम्बमंजरी
     रसप्रवाह माधुरी विजृंभणा मधुव्रतम्\u200c।
-स्मरांतकं पुरांतकं भावंतकं मखांतकं
+स्मरांतकं पुरांतकं भवांतकं मखांतकं
     गजांतकांधकांतकं तमंतकांतकं भजे॥<span class="verse-num">१०॥</span>
 
 जयत्वदभ्र-विभ्रम-भ्रमद्-भुजङ्गम-श्वसद्
@@ -569,15 +576,15 @@ const shlokasData = [
 विमुक्त-लोल-लोचनो ललाम-भाल-लग्नकः
 शिवेति मंत्रमुच्चरन्\u200c कदा सुखी भवाम्यहम्\u200c॥<span class="verse-num">१३</span>
 
-इमं हि नित्य-मेव-मुक्त-मुक्तमोत्तमं स्तवं 
-  पठन-स्मरन्\u200c-ब्रुवन-नरो विशुद्ध-मेति सन्ततम्\u200c।
+इमं हि नित्य-मेव-मुक्त-मुत्तमोत्तमं स्तवं 
+  पठन्-स्मरन्\u200c-ब्रुवन-नरो विशुद्धि-मेति सन्ततम्\u200c।
 हरे गुरौ सुभक्ति-माशु याति नान्यथा-गतिं 
   विमोहनं हि देहिनां सुशङ्करस्य चिन्तनम्\u200c॥<span class="verse-num">१४॥</span>
 
 पूजाऽवसानसमये दशवक्त्रगीतं
-      यः शम्भूपूजनपरम् पठति प्रदोषे।
+      यः शम्भुपूजनपरम् पठति प्रदोषे।
 तस्य स्थिरां रथगजेंद्रतुरंगयुक्तां
-      लक्ष्मी सदैव सुमुखीं प्रददाति शम्भुः॥<span class="verse-num">१५॥</span>`
+      लक्ष्मीं सदैव सुमुखीं प्रददाति शम्भुः॥<span class="verse-num">१५॥</span>`
   },
 
   /* ───────── ट्याब: devi-prarthana ───────── */,
@@ -585,7 +592,7 @@ const shlokasData = [
     tab: 'devi-prarthana',
     id: 'devi-prarthana-1',
     title: 'देवी प्रार्थना',
-    image: 'deity-photo/devi-prarthana.png',
+    image: 'deity-photo/devi-prarthana.webp',
     bannerTitle: '🔱ॐ पार्वत्यै नमः',
     fallback: '#1a0010',
     alt: 'Devi Prarthana',
@@ -599,7 +606,7 @@ const shlokasData = [
     tab: 'devi-prarthana',
     id: 'devi-prarthana-2',
     title: 'नारायणि स्तुति',
-    image: 'deity-photo/devi-prarthana.png',
+    image: 'deity-photo/devi-prarthana.webp',
     text: `सर्वमंगल मांगल्ये शिवे सर्वार्थ साधिके।
 शरण्ये त्र्यम्बके गौरी नारायणि नमोऽस्तु ते॥
 `
@@ -608,16 +615,16 @@ const shlokasData = [
     tab: 'devi-prarthana',
     id: 'devi-prarthana-3',
     title: 'महागौरी प्रार्थना',
-    image: 'deity-photo/devi-prarthana.png',
+    image: 'deity-photo/devi-prarthana.webp',
     text: `श्वेते वृषे समारूढा श्वेताम्बरधरा शुचिः।
-महागौरी शुभं दघान्महादेवप्रमोददा॥
+महागौरी शुभं दद्यान्महादेवप्रमोददा॥
 `
   },,
   {
     tab: 'devi-prarthana',
     id: 'devi-prarthana-4',
     title: 'श्रीदेवी नमन स्तोत्रम्',
-    image: 'deity-photo/devi-prarthana.png',
+    image: 'deity-photo/devi-prarthana.webp',
     text: `या देवी सर्वभूतेषु <span class="pause">बुद्धि</span>रूपेण संस्थिता।
 या देवी सर्वभूतेषु <span class="pause">शक्ति</span>रूपेण संस्थिता।
 या देवी सर्वभूतेषु <span class="pause">शान्ति</span>रूपेण संस्थिता। 
@@ -633,14 +640,14 @@ const shlokasData = [
     tab: 'devi-prarthana',
     id: 'devi-prarthana-5',
     title: 'आनन्दलहरी',
-    image: 'deity-photo/anandalahari.png',
+    image: 'deity-photo/anandalahari.webp',
     bannerTitle: '🌺🔱 ॐ पार्वत्यै नमः',
     fallback: '#1a0010',
     alt: 'Anandalahari',
     text: `भवानि स्तोतुं त्वां प्रभवति चतुर्भिर्न वदनैः
 प्रजानामीशानस्त्रिपुरमथनः पञ्चभिरपि ।
 न षड्भिः सेनानीर्दशशतमुखैरप्यहिपति-
-स्तदामन्येषां केषां कथय कथमस्मिन्नवसरः॥<span class="verse-num">१॥</span>
+स्तदान्येषां केषां कथय कथमस्मिन्नवसरः॥<span class="verse-num">१॥</span>
 
 घृतक्षीरद्राक्षामधुमधुरिमा कैरपि पदै-
 र्विशिष्यानाख्येयो भवति रसनामात्रविषयः ।
@@ -655,7 +662,7 @@ const shlokasData = [
 विराजन्मन्दारद्रुमकुसुमहारस्तनतटी-
 नदद्वीणानादश्रवणविलसत्कुण्डलगुणा ।
 नताङ्गी मातङ्गी रुचिरगतिभङ्गी भगवती
-सती शंभोरंभोरुहचटुकचक्षुर्विजयते॥<span class="verse-num">४॥</span>
+सती शंभोरंभोरुहचटुलचक्षुर्विजयते॥<span class="verse-num">४॥</span>
 
 नवीनार्कभ्राजन्मणिकनकभूषापरिकरै-
 र्वृताङ्गी सारङ्गीरुचिरनयनाङ्गीकृतशिवा ।
@@ -664,7 +671,7 @@ const shlokasData = [
 
 हिमाद्रेः संभूता सुललितकरैः पल्लवयुता
 सुपुष्पा मुक्ताभिर्भ्रमरकलिता चालकभरैः ।
-कृतस्थाणुस्थाना कुचफलनता सुक्तिसरसा
+कृतस्थाणुस्थाना कुचफलनता सूक्तिसरसा
 रुजां हन्त्री गन्त्री विलसति चिदानन्दलतिका॥<span class="verse-num">६॥</span>
 
 सपर्णामाकीर्णां कतिपयगुणैः सादरमिह
@@ -748,14 +755,14 @@ const shlokasData = [
     tab: 'saraswati-lakshmi',
     id: 'saraswati-lakshmi-1',
     title: 'सरस्वती वन्दना',
-    image: 'deity-photo/saraswati.png',
+    image: 'deity-photo/saraswati.webp',
     bannerTitle: '📚 ॐ सरस्वत्यै नमः',
     fallback: '#001a2a',
     alt: 'Saraswati',
     text: `या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता।
 या वीणावरदण्डमण्डितकरा या श्वेतपद्मासना॥
 या ब्रह्माच्युतशंकरप्रभृतिभिर्देवैःसदा मण्डिता।
-सा मां पातु सरस्वति भगवती निःशेषजाड्यापहा॥
+सा मां पातु सरस्वती भगवती निःशेषजाड्यापहा॥
 
 शुक्लां ब्रह्मविचारसारपरमामाद्यां जगद्व्यापिनीं
 वीणापुस्तकधारिणीमभयदां जाड्यान्धकारापहाम्।
@@ -766,7 +773,7 @@ const shlokasData = [
     tab: 'saraswati-lakshmi',
     id: 'saraswati-lakshmi-2',
     title: 'सरस्वती द्वादश नाम',
-    image: 'deity-photo/saraswati.png',
+    image: 'deity-photo/saraswati.webp',
     text: `सरस्वती मया दृष्टा वीणापुस्तकधारिणी।
         हंसवाहनसंयुक्ता विद्यादानं करोतु मे॥
 प्रथमं भारती नाम द्वितीयञ्च सरस्वती।
@@ -775,14 +782,14 @@ const shlokasData = [
         सप्तमं चैव कौमारी अष्टमं वरदायिनी॥
 नवमं बुद्धिदात्री च दशमं ब्रह्मचारिणी।
         एकादशं चन्द्रघण्टा द्वादशं भुवनेश्वरी॥
-द्वादशैतानि नामानि त्रिसन्ध्यं य पठेन्नरः।
+द्वादशैतानि नामानि त्रिसन्ध्यं यः पठेन्नरः।
         जिह्वाग्रे वसते तस्य ब्रह्मरूपा सरस्वती॥`
   },,
   {
     tab: 'saraswati-lakshmi',
     id: 'saraswati-lakshmi-3',
     title: 'कनकधारा स्तोत्रम्',
-    image: 'deity-photo/laxmi.png',
+    image: 'deity-photo/laxmi.webp',
     bannerTitle: '🌸🪷💰 ॐ महालक्ष्म्यै नमः',
     fallback: '#1a1000',
     alt: 'Lakshmi',
@@ -837,7 +844,7 @@ const shlokasData = [
 सृष्टिस्थितिप्रलयकेलिषु संस्थितायै
       तस्यै नमस्त्रिभुवनैकगुरोस्तरुण्यै<span class="verse-num">॥१०॥</span>
 
-श्रुत्यै नमोऽस्तु नमस्त्रिभुवनैकफलप्रसूत्यै
+श्रुत्यै नमोऽस्तु शुभकर्मफलप्रसूत्यै
       रत्यै नमोऽस्तु रमणीयगुणाश्रयायै।
 शक्त्यै नमोऽस्तु शतपत्रनिकेतनायै
       पुष्ट्यै नमोऽस्तु पुरुषोत्तमवल्लभायै<span class="verse-num">॥११॥</span>
@@ -897,7 +904,7 @@ const shlokasData = [
     tab: 'saraswati-lakshmi',
     id: 'saraswati-lakshmi-4',
     title: 'श्रीमहालक्ष्मी स्तोत्रम्',
-    image: 'deity-photo/laxmi.png',
+    image: 'deity-photo/laxmi.webp',
     fs: '1.40rem',
     text: `मातर्नमामि कमले कमलायताक्षि
       श्रीविष्णुहृत्कमलवासिनि विश्वमातः।
@@ -948,7 +955,7 @@ const shlokasData = [
     tab: 'devyaparadha',
     id: 'devyaparadha-1',
     title: 'देवी क्षमा प्रार्थना',
-    image: 'deity-photo/devyaparadha.png',
+    image: 'deity-photo/devyaparadha.webp',
     bannerTitle: '🌸 ॐ पार्वत्यै नमः',
     fallback: '#1a0010',
     alt: 'Devyaparadha',
@@ -1016,7 +1023,7 @@ const shlokasData = [
     tab: 'kshama',
     id: 'kshama-2',
     title: 'पूजा-विधि न्यूनताको क्षमायाचना',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     text: `आवाहनं न जानामि नैव जानामि पूजनम्।
 विसर्जनं न जानामि क्षमस्व परमेश्वर॥
 मन्त्रहीनं क्रियाहीनं भक्तिहीनं सदाशिव।
@@ -1026,8 +1033,8 @@ const shlokasData = [
     tab: 'kshama',
     id: 'kshama-3',
     title: 'आत्मसमर्पण',
-    image: 'deity-photo/mahadev.png',
-    text: `पापोहं पाप कर्माहं, पापात्मा पाप संभवः
+    image: 'deity-photo/mahadev.webp',
+    text: `पापोऽहं पाप कर्माहं, पापात्मा पाप संभवः
 त्राहिमाम पार्वतीनाथ, सर्वपापहरो भव ॥
 `
   },,
@@ -1035,7 +1042,7 @@ const shlokasData = [
     tab: 'kshama',
     id: 'kshama-4',
     title: 'सर्वसमर्पण',
-    image: 'deity-photo/mahadev.png',
+    image: 'deity-photo/mahadev.webp',
     text: `कायेन वाचा मनसेन्द्रियैर्वा
 बुद्ध्यात्मना वा प्रकृतेः स्वभावात्।
 करोमि यद्यत्सकलं परस्मै
@@ -1047,7 +1054,7 @@ const shlokasData = [
     tab: 'jay',
     id: 'jay-1',
     title: 'मङ्गलाचरण',
-    image: 'deity-photo/jayjaykar.png',
+    image: 'deity-photo/jayjaykar.webp',
     fallback: '#1a0800',
     alt: 'Trimurti',
     type: 'jay',
@@ -1060,7 +1067,7 @@ const shlokasData = [
     tab: 'jay',
     id: 'jay-2',
     title: 'पञ्चायतन',
-    image: 'deity-photo/jayjaykar.png',
+    image: 'deity-photo/jayjaykar.webp',
     type: 'jay',
     text: `
 जगत्साक्षी श्री सूर्यनारायण भगवानको
@@ -1073,7 +1080,7 @@ const shlokasData = [
     tab: 'jay',
     id: 'jay-3',
     title: 'परमतत्त्व शिव',
-    image: 'deity-photo/jayjaykar.png',
+    image: 'deity-photo/jayjaykar.webp',
     type: 'jay',
     text: `
 आदि गुरु दक्षिणामूर्ति भगवानको
@@ -1086,7 +1093,7 @@ const shlokasData = [
     tab: 'jay',
     id: 'jay-4',
     title: 'गुरु–शास्त्र परम्परा',
-    image: 'deity-photo/jayjaykar.png',
+    image: 'deity-photo/jayjaykar.webp',
     type: 'jay',
     text: `
 महर्षि वेदव्यास भगवानको
@@ -1100,7 +1107,7 @@ const shlokasData = [
     tab: 'jay',
     id: 'jay-5',
     title: 'पावन शिवधाम',
-    image: 'deity-photo/jayjaykar.png',
+    image: 'deity-photo/jayjaykar.webp',
     type: 'jay',
     text: `
 श्री कैलाश मानसरोवर धामको
@@ -1112,7 +1119,7 @@ const shlokasData = [
     tab: 'jay',
     id: 'jay-6',
     title: 'समष्टि',
-    image: 'deity-photo/jayjaykar.png',
+    image: 'deity-photo/jayjaykar.webp',
     type: 'jay',
     text: `
 सम्पूर्ण देवी–देवता, इष्टदेवता, कुलदेवता तथा ग्रामदेवताहरूको
@@ -1124,7 +1131,7 @@ const shlokasData = [
     tab: 'jay',
     id: 'jay-7',
     title: 'परम समापन',
-    image: 'deity-photo/jayjaykar.png',
+    image: 'deity-photo/jayjaykar.webp',
     type: 'jay',
     text: `
 अखण्ड सच्चिदानन्द परब्रह्म परमेश्वर श्री साम्ब सदाशिव भगवानको
@@ -1136,7 +1143,7 @@ const shlokasData = [
     tab: 'shanti',
     id: 'shanti-1',
     title: 'पूर्ण मन्त्र',
-    image: 'deity-photo/shanti.png',
+    image: 'deity-photo/shanti.webp',
     fallback: 'linear-gradient(135deg,#8B1A1A,#2C1A0A)',
     alt: 'OM',
     cls: 'shanti',
@@ -1148,7 +1155,7 @@ const shlokasData = [
     tab: 'shanti',
     id: 'shanti-2',
     title: 'सर्वे भवन्तु सुखिनः',
-    image: 'deity-photo/shanti.png',
+    image: 'deity-photo/shanti.webp',
     text: `<span class="om">ॐ</span> सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।
 सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत्।
 <span class="shanti-tag">ॐ शान्तिः शान्तिः शान्तिः</span>`
@@ -1157,7 +1164,7 @@ const shlokasData = [
     tab: 'shanti',
     id: 'shanti-3',
     title: 'असतो मा',
-    image: 'deity-photo/shanti.png',
+    image: 'deity-photo/shanti.webp',
     text: `<span class="om">ॐ</span> असतो मा सद्गमय।
 तमसो मा ज्योतिर्गमय।
 मृत्योर्माऽमृतं गमय।
@@ -1167,7 +1174,7 @@ const shlokasData = [
     tab: 'shanti',
     id: 'shanti-4',
     title: 'शान्ति पाठ',
-    image: 'deity-photo/shanti.png',
+    image: 'deity-photo/shanti.webp',
     text: `ॐ द्यौः शान्तिरन्तरिक्षं शान्तिः
 पृथ्वी शान्तिरापः शान्तिरोषधयः शान्तिः ।
 वनस्पतयः शान्तिर्विश्वे देवाः शान्तिर्ब्रह्म शान्तिः
@@ -1184,7 +1191,7 @@ const shlokasData = [
     tab: 'shanti',
     id: 'shanti-5',
     title: '',
-    image: 'deity-photo/shanti.png',
+    image: 'deity-photo/shanti.webp',
     type: 'closing',
     text: `<span class="om">ॐ नमः शिवाय | हरहर महादेव</span>`
   },
@@ -2267,6 +2274,37 @@ html[data-fx="off"] .gp { display: none; }
 .grp-anchor { display: block; height: 0; margin: 0; padding: 0; border: 0; pointer-events: none; }
 .deity-banner { z-index: 150; }
 
+
+/* ── UI/UX सुधार ── */
+.qi-chip { min-height: 36px; }
+:root:not([data-theme="dark"]) .mantra-label { background: none; -webkit-text-fill-color: var(--deep-red); color: var(--deep-red); }
+.tab-menu-close { min-width: 44px; min-height: 44px; }
+.theme-btn, .icon-btn { min-width: 44px; min-height: 40px; }
+@media (max-width: 600px) { .tab-btn { min-height: 40px; font-size: .84rem; } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .header-text { display: none; }
+  .deity-banner, .deity-banner img { height: 120px; }
+}
+
+.path-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--gold-light); transform-origin: left; transform: scaleX(0); z-index: 1000; pointer-events: none; display: none; }
+.full-path .path-bar { display: block; }
+.full-path .stotra-section { display: block; }
+.full-path .deity-banner { position: relative; top: auto; }
+.block-tools { display: flex; justify-content: flex-end; }
+.block-tools button, .meaning summary { min-height: 40px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; opacity: .85; }
+.meaning { margin-top: 12px; line-height: 1.8; position: relative; z-index: 1; }
+.meaning small { opacity: .75; }
+.block-tools { position: relative; z-index: 1; }
+.tool-fab { position: fixed; left: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: var(--deep-red); color: #fff; font-size: 1.2rem; z-index: 200; cursor: pointer; }
+.full-path .qi { display: none; }
+.tool-dlg { margin: auto; width: min(440px, 92vw); max-height: 85vh; padding: 16px; border: 2px solid var(--gold); border-radius: 16px; background: #fff8e8; color: #2c1a0a; font-family: 'Noto Sans Devanagari', sans-serif; }
+[data-theme="dark"] .tool-dlg { background: #2a1b0c; color: #f5e6c8; }
+.tool-dlg::backdrop { background: #0009; }
+.tool-dlg input, .tool-dlg button { font: inherit; min-height: 44px; border-radius: 10px; border: 1px solid var(--gold); background: transparent; color: inherit; padding: 8px 12px; }
+.tool-dlg input, .tool-main, .tool-results button { width: 100%; margin-top: 8px; }
+.tool-results button { text-align: left; }
+.tool-close { float: right; min-width: 44px; }
+.tool-dlg input { clear: both; }
 </style>
 </head>
 <body>
@@ -2275,7 +2313,7 @@ html[data-fx="off"] .gp { display: none; }
 
 <!-- डेस्कटप: बायाँ साइडबार -->
 <aside class="sidebar" id="sidebar" aria-label="देवता तथा साधना सूची">
-  <div class="sb-brand"><span class="sb-om">ॐ गुरुवे नम:</span><div><strong>𓉸𓆗</strong><strong>📿</strong></div></div>
+  <div class="sb-brand"><span class="sb-om">ॐ गुरुवे नमः</span><div><strong>𓉸𓆗</strong><strong>📿</strong></div></div>
   <nav class="sb-nav" id="sidebarNav"></nav>
 </aside>
 
@@ -2317,11 +2355,11 @@ html[data-fx="off"] .gp { display: none; }
       </div>
       <div class="hb-group desk-only" role="group" aria-label="स्क्रोल गति">
         <button class="font-btn" type="button" data-speed-step="-2" aria-label="स्क्रोल गति घटाउनुहोस्">−</button>
-        <span class="hb-val js-speed-val" style="min-width:52px">16 px/s</span>
+        <span class="hb-val js-speed-val" style="min-width:52px">गति 1×</span>
         <button class="font-btn" type="button" data-speed-step="2" aria-label="स्क्रोल गति बढाउनुहोस्">+</button>
       </div>
-      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="उज्यालो/अँध्यारो मोड">🌙</button>
-      <button class="theme-btn desk-only" id="fxBtn" onclick="toggleFx()" title="पृष्ठभूमि प्रभाव चालु/बन्द" aria-pressed="true">✨</button>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="उज्यालो/अँध्यारो मोड" title="उज्यालो/अँध्यारो मोड">🌙</button>
+      <button class="theme-btn desk-only" id="fxBtn" onclick="toggleFx()" aria-label="पृष्ठभूमि प्रभाव" title="पृष्ठभूमि प्रभाव चालु/बन्द" aria-pressed="true">✨</button>
       <button class="icon-btn" id="scrollModeBtn" type="button" onclick="toggleScrollMode()" aria-pressed="false" aria-label="स्वतः स्क्रोल सुरु गर्न थिच्नुहोस्" title="स्वतः स्क्रोल सुरु गर्न थिच्नुहोस्"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>
     </div>
   </header>
@@ -2331,7 +2369,7 @@ html[data-fx="off"] .gp { display: none; }
     <nav class="tab-nav" id="tabNav"><!-- ट्याब-बटनहरू tabsData बाट JS ले बनाउँछ --></nav>
     <div class="tab-fade tab-fade-left" id="fadeLeft"></div>
     <div class="tab-fade tab-fade-right" id="fadeRight"></div>
-    <button class="tab-jump-btn" id="tabJumpBtn" onclick="openTabMenu()" title="सबै ट्याब हेर्नुहोस्">☰</button>
+    <button class="tab-jump-btn" id="tabJumpBtn" onclick="openTabMenu()" aria-label="सबै ट्याब हेर्नुहोस्" title="सबै ट्याब हेर्नुहोस्">☰</button>
   </div>
 </div>
 
@@ -2341,7 +2379,7 @@ html[data-fx="off"] .gp { display: none; }
     <div class="tab-menu-header">
       <span>ट्याब छान्नुहोस्</span>
       <button class="fx-menu-btn" id="fxMenuBtn" onclick="toggleFx()">✨ प्रभाव</button>
-      <button class="tab-menu-close" onclick="closeTabMenu()">✕</button>
+      <button class="tab-menu-close" onclick="closeTabMenu()" aria-label="बन्द गर्नुहोस्">✕</button>
     </div>
     <div class="tab-menu-grid" id="tabMenuGrid"></div>
   </div>
@@ -2637,7 +2675,7 @@ let speedHoldDelay = null, speedHoldTimer = null;
     '</div>' +
     '<div class="banner-ctl banner-ctl-speed" role="group" aria-label="स्क्रोल गति नियन्त्रण">' +
       '<button type="button" class="bc-btn sym" data-speed-step="-2" aria-label="स्क्रोल गति घटाउनुहोस्">−</button>' +
-      '<span class="bc-val js-speed-val" aria-live="polite">16 px/s</span>' +
+      '<span class="bc-val js-speed-val" aria-live="polite">गति 1×</span>' +
       '<button type="button" class="bc-btn sym" data-speed-step="2" aria-label="स्क्रोल गति बढाउनुहोस्">+</button>' +
     '</div>';
   document.querySelectorAll('.deity-banner .banner-overlay').forEach(ov => {
@@ -2649,7 +2687,7 @@ let speedHoldDelay = null, speedHoldTimer = null;
 })();
 
 function updateScrollSpeedUI() {
-  document.querySelectorAll('.js-speed-val').forEach(el => { el.textContent = `${autoScrollSpeed} px/s`; });
+  document.querySelectorAll('.js-speed-val').forEach(el => { el.textContent = `गति ${+(autoScrollSpeed / 16).toFixed(2)}×`; });
   document.querySelectorAll('[data-speed-step]').forEach(btn => {
     const step = Number(btn.dataset.speedStep);
     btn.disabled = step < 0 ? autoScrollSpeed <= SPEED_MIN : autoScrollSpeed >= SPEED_MAX;
@@ -3350,5 +3388,11 @@ if ('serviceWorker' in navigator) {
   window.fitShlokas();
 })();
 </script>
+<script>
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeTabMenu(); closeIndexSheet(); }
+});
+</script>
+<script src="features.js"></script>
 </body>
 </html>

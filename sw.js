@@ -1,87 +1,73 @@
 // ── Service Worker for Daily Stotra Path PWA ──
-const CACHE_NAME = 'stotra-app-v6'; 
+const CACHE_NAME = 'stotra-app-v10';
 const PRECACHE_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
+  './',
+  'features.js',
+  'manifest.json',
+  'icon/icon-192.png',
+  'icon/icon-512.png',
+  'deity-photo/anandalahari.webp',
+  'deity-photo/devi-prarthana.webp',
+  'deity-photo/devyaparadha.webp',
+  'deity-photo/ganesh.webp',
+  'deity-photo/jayjaykar.webp',
+  'deity-photo/laxmi.webp',
+  'deity-photo/mahadev.webp',
+  'deity-photo/manas.webp',
+  'deity-photo/panchakshar.webp',
+  'deity-photo/rudrastakam.webp',
+  'deity-photo/saraswati.webp',
+  'deity-photo/shanti.webp',
+  'deity-photo/surya.webp',
+  'deity-photo/tandav.webp',
+  'deity-photo/vishnu.webp',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[Service Worker] Pre-caching core assets');
-      return cache.addAll(PRECACHE_ASSETS);
-    }).catch((err) => {
-      console.warn('[Service Worker] Pre-caching failed:', err);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
   );
-  
   self.skipWaiting();
 });
 
-// २. ACTIVATE: पुराना क्यासहरू हटाएर स्टोरेज सफा गर्ने र तुरुन्तै नियन्त्रण लिने
 self.addEventListener('activate', (event) => {
-  const cacheWhitelist = [CACHE_NAME];
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
-            console.log('[Service Worker] Deleting old cache:', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    caches.keys().then((names) => Promise.all(
+      names.filter((n) => n.startsWith('stotra-app-') && n !== CACHE_NAME)
+           .map((n) => caches.delete(n))
+    )).then(() => self.clients.claim())
   );
-  // तुरुन्तै सबै खुल्ला ट्याबहरूमा यो नयाँ Service Worker लागू गर्ने
-  clients.claim();
 });
 
-// ३. FETCH: नेटवर्क अनुरोधहरू व्यवस्थापन गर्ने (Offline Support)
+// नेटवर्कबाट ल्याएर सफल भए क्यासमा राख्ने
+function fetchAndCache(event) {
+  return fetch(event.request).then((res) => {
+    if (res.ok || res.type === 'opaque') {
+      const copy = res.clone();
+      event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)));
+    }
+    return res;
+  });
+}
+
 self.addEventListener('fetch', (event) => {
-  const requestUrl = new URL(event.request.url);
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (url.origin !== self.location.origin && !isFont) return;
 
-  // हामी आफ्नै डोमेन र Google Fonts बाहेक अरू तेस्रो पक्षका स्क्रिप्टहरू क्यास गर्दैनौं
-  const isSameOrigin = requestUrl.origin === self.location.origin;
-  const isGoogleFont = requestUrl.hostname.includes('googleapis.com') || requestUrl.hostname.includes('gstatic.com');
-
-  if (!isSameOrigin && !isGoogleFont) {
-    return; 
+  // पेज: पहिले नेटवर्क (अपडेट तुरुन्तै पुगोस्), अफलाइन भए क्यास
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetchAndCache(event).catch(() =>
+        caches.match(req, { ignoreSearch: true })
+          .then((hit) => hit || caches.match('./'))
+      )
+    );
+    return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      // यदि क्यासमा छ भने, तुरुन्तै देखाउने (Cache-First strategy for speed)
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      // क्यासमा छैन भने, नेटवर्कबाट ल्याउने र भविष्यको लागि क्यास गर्ने
-      return fetch(event.request).then((networkResponse) => {
-        // मान्य प्रतिक्रिया हो कि होइन जाँच गर्ने
-        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
-          return networkResponse;
-        }
-
-        // क्यास गर्नका लागि प्रतिक्रिया क्लोन गर्ने
-        const responseToCache = networkResponse.clone();
-
-        caches.open(CACHE_NAME).then((cache) => {
-          // Devanagari fonts र स्थानीय फाइलहरू मात्र क्यास गर्ने
-          if (isSameOrigin || isGoogleFont) {
-            cache.put(event.request, responseToCache);
-          }
-        });
-
-        return networkResponse;
-      }).catch(() => {
-        // यदि अफलाइन छ र फाइल क्यासमा पनि छैन भने:
-        // HTML को लागि fallback (यहाँ आवश्यक पर्दैन किनकि index.html पहिले नै pre-cached छ)
-        // इमेजको लागि HTML मा भएको onerror="bannerFallback(...)" ले नै काम गर्छ।
-      });
-    })
-  );
+  // अरू फाइल: पहिले क्यास
+  event.respondWith(caches.match(req).then((hit) => hit || fetchAndCache(event)));
 });
