@@ -1,8 +1,16 @@
 // ── Service Worker for Daily Stotra Path PWA ──
-const CACHE_NAME = 'stotra-app-v10';
+const CACHE_NAME = 'stotra-app-v11';
 const PRECACHE_ASSETS = [
   './',
   'features.js',
+  'bhavartha.html',
+  'bhavartha-data/01-prarthana.js',
+  'bhavartha-data/02-anandalahari.js',
+  'bhavartha-data/03-shivaguru-shiva.js',
+  'bhavartha-data/04-shiva-major.js',
+  'bhavartha-data/05-tandav.js',
+  'bhavartha-data/06-saraswati-lakshmi.js',
+  'bhavartha-data/07-kshama-shanti.js',
   'manifest.json',
   'icon/icon-192.png',
   'icon/icon-512.png',

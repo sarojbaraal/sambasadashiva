@@ -1420,6 +1420,22 @@ const shlokasData = [
     transition: background 0.2s;
   }
   .theme-btn:active { background: #ffffff35; }
+  .artha-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .artha-link span {
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    letter-spacing: 0.01em;
+  }
+  .artha-link:hover { background: #ffffff28; }
 
   /* ── TAB NAV SHELL ── */
   /* Its position is calculated from the same header offset on every scroll
@@ -2358,6 +2374,7 @@ html[data-fx="off"] .gp { display: none; }
         <span class="hb-val js-speed-val" style="min-width:52px">गति 1×</span>
         <button class="font-btn" type="button" data-speed-step="2" aria-label="स्क्रोल गति बढाउनुहोस्">+</button>
       </div>
+      <a class="theme-btn artha-link" href="bhavartha.html" aria-label="शब्दार्थ र भावार्थ पृष्ठ खोल्नुहोस्" title="शब्दार्थ र भावार्थ">📖 <span>भावार्थ</span></a>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="उज्यालो/अँध्यारो मोड" title="उज्यालो/अँध्यारो मोड">🌙</button>
       <button class="theme-btn desk-only" id="fxBtn" onclick="toggleFx()" aria-label="पृष्ठभूमि प्रभाव" title="पृष्ठभूमि प्रभाव चालु/बन्द" aria-pressed="true">✨</button>
       <button class="icon-btn" id="scrollModeBtn" type="button" onclick="toggleScrollMode()" aria-pressed="false" aria-label="स्वतः स्क्रोल सुरु गर्न थिच्नुहोस्" title="स्वतः स्क्रोल सुरु गर्न थिच्नुहोस्"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>
