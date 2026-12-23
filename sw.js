@@ -1,5 +1,5 @@
 // ── Service Worker for Daily Stotra Path PWA ──
-const CACHE_NAME = 'stotra-app-v11';
+const CACHE_NAME = 'stotra-app-v12';
 const PRECACHE_ASSETS = [
   './',
   'features.js',

@@ -1420,22 +1420,229 @@ const shlokasData = [
     transition: background 0.2s;
   }
   .theme-btn:active { background: #ffffff35; }
-  .artha-link {
+
+  /* ── श्लोक / श्लोक+भावार्थ टोगल बटन ── */
+  .view-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 3px 10px;
-    font-size: 0.78rem;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(240, 192, 80, 0.45);
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .vt-btn {
+    border: none;
+    background: transparent;
+    color: #F4DFA8;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.76rem;
     font-weight: 600;
-    text-decoration: none;
+    line-height: 1.2;
+    padding: 6px 11px;
+    min-height: 30px;
+    border-radius: 999px;
+    cursor: pointer;
     white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  .artha-link span {
-    font-size: 0.78rem;
-    color: var(--gold-light);
-    letter-spacing: 0.01em;
+  .vt-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .vt-btn.active {
+    background: var(--saffron);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(212, 98, 26, 0.48);
   }
-  .artha-link:hover { background: #ffffff28; }
+  @media (max-width: 400px) {
+    .vt-btn { font-size: 0.72rem; padding: 6px 9px; }
+  }
+
+  /* ── भित्रै देखिने श्लोक+भावार्थ दृश्य ── */
+  .bhavartha-inline { display: none; position: relative; z-index: 1; }
+  html[data-view="bhavartha"] .mantra-block.has-bv > .shloka,
+  html[data-view="bhavartha"] .mantra-block.has-bv > .jay-item,
+  html[data-view="bhavartha"] .mantra-block.has-bv > details.meaning { display: none; }
+  html[data-view="bhavartha"] .mantra-block.has-bv > .bhavartha-inline { display: block; }
+
+  .bv-card {
+    margin-top: 14px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 12px;
+    background: rgba(255, 253, 246, 0.78);
+    overflow: hidden;
+  }
+  .bv-card:first-child { margin-top: 6px; }
+  html[data-theme="dark"] .bv-card {
+    background: rgba(30, 22, 13, 0.88);
+    border-color: rgba(224, 168, 64, 0.28);
+  }
+  .bv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 13px;
+    background: rgba(201, 134, 10, 0.11);
+    border-bottom: 1px solid var(--divider);
+  }
+  .bv-badge {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--deep-red);
+    background: rgba(212, 98, 26, 0.11);
+    border: 1px solid var(--gold-soft);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  html[data-theme="dark"] .bv-badge { color: var(--gold-light); }
+  .bv-actions { display: inline-flex; gap: 4px; }
+  .bv-copy-btn {
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--gold-soft);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 30px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .bv-copy-btn:hover { background: rgba(212, 98, 26, 0.12); color: var(--text-main); }
+  .bv-copy-btn.copied { background: #1F6F3D; color: #fff; border-color: #1F6F3D; }
+
+  .bv-sanskrit {
+    padding: 15px 16px 13px;
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: calc(clamp(1.06rem, 4.1vw, 1.34rem) * var(--font-scale, 1));
+    line-height: 1.98;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    text-align: center;
+    border-bottom: 1px dashed var(--divider);
+    overflow-wrap: anywhere;
+  }
+  .bv-sanskrit .om { color: var(--saffron); font-weight: 700; }
+
+  .bv-words { padding: 12px 13px 14px; }
+  .bv-kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bv-word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 7px;
+  }
+  .bv-word-item {
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(245, 232, 192, 0.56);
+    border: 1px solid var(--divider);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  html[data-theme="dark"] .bv-word-item {
+    background: rgba(255, 240, 200, 0.055);
+    border-color: rgba(224, 168, 64, 0.18);
+  }
+  .bv-w-sk {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: calc(0.92rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: #7E1A14;
+    line-height: 1.48;
+  }
+  html[data-theme="dark"] .bv-w-sk { color: #F5B971; }
+  .bv-w-ne {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: calc(0.84rem * var(--font-scale, 1));
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+
+  .bv-meaning {
+    padding: 13px 15px 15px;
+    background: linear-gradient(135deg, rgba(255, 246, 224, 0.96), rgba(248, 230, 190, 0.88));
+    border-top: 1px solid var(--gold-soft);
+    border-left: 4px solid var(--saffron);
+  }
+  html[data-theme="dark"] .bv-meaning {
+    background: linear-gradient(135deg, rgba(46, 33, 17, 0.96), rgba(34, 24, 12, 0.92));
+  }
+  .bv-m-label {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--deep-red);
+    margin-bottom: 4px;
+  }
+  html[data-theme="dark"] .bv-m-label { color: var(--gold-light); }
+  .bv-m-text {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: calc(0.95rem * var(--font-scale, 1));
+    line-height: 1.88;
+    color: var(--text-main);
+    font-weight: 500;
+  }
+  .bv-note {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: rgba(139, 26, 26, 0.06);
+    border-left: 3px solid var(--gold);
+    font-size: calc(0.80rem * var(--font-scale, 1));
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  html[data-theme="dark"] .bv-note { background: rgba(240, 192, 80, 0.08); }
+  .bv-note strong { color: var(--deep-red); }
+  html[data-theme="dark"] .bv-note strong { color: var(--gold-light); }
+
+  /* Sidebar / Menu link to standalone bhavartha.html */
+  .sb-artha-link {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(201, 134, 10, 0.3);
+    text-decoration: none;
+  }
+  .menu-artha-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--gold-soft);
+    background: rgba(212, 98, 26, 0.12);
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .bv-sanskrit { text-align: left; padding: 13px 12px 11px; line-height: 1.88; }
+    .bv-words { padding: 10px 10px 12px; }
+    .bv-word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .bv-word-item { padding: 6px 8px; }
+    .bv-w-sk { font-size: calc(0.84rem * var(--font-scale, 1)); }
+    .bv-w-ne { font-size: calc(0.78rem * var(--font-scale, 1)); }
+    .bv-meaning { padding: 11px 12px 13px; }
+  }
+  @media (max-width: 380px) {
+    .bv-word-grid { grid-template-columns: 1fr; }
+  }
 
   /* ── TAB NAV SHELL ── */
   /* Its position is calculated from the same header offset on every scroll
@@ -2331,6 +2538,9 @@ html[data-fx="off"] .gp { display: none; }
 <aside class="sidebar" id="sidebar" aria-label="देवता तथा साधना सूची">
   <div class="sb-brand"><span class="sb-om">ॐ गुरुवे नमः</span><div><strong>𓉸𓆗</strong><strong>📿</strong></div></div>
   <nav class="sb-nav" id="sidebarNav"></nav>
+  <a class="sb-item sb-artha-link" href="bhavartha.html" title="अलग्गै शब्दार्थ–भावार्थ पृष्ठ खोल्नुहोस्">
+    <span class="tab-icon">📖</span><span>भावार्थ पृष्ठ</span>
+  </a>
 </aside>
 
 <!-- डेस्कटप: दायाँ स्थायी विषय-सूची -->
@@ -2374,7 +2584,10 @@ html[data-fx="off"] .gp { display: none; }
         <span class="hb-val js-speed-val" style="min-width:52px">गति 1×</span>
         <button class="font-btn" type="button" data-speed-step="2" aria-label="स्क्रोल गति बढाउनुहोस्">+</button>
       </div>
-      <a class="theme-btn artha-link" href="bhavartha.html" aria-label="शब्दार्थ र भावार्थ पृष्ठ खोल्नुहोस्" title="शब्दार्थ र भावार्थ">📖 <span>भावार्थ</span></a>
+      <div class="view-toggle" id="viewToggle" role="group" aria-label="पढाइको शैली छान्नुहोस्">
+        <button type="button" class="vt-btn active" data-view="shloka" aria-pressed="true">श्लोक</button>
+        <button type="button" class="vt-btn" data-view="bhavartha" aria-pressed="false">श्लोक+भावार्थ</button>
+      </div>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="उज्यालो/अँध्यारो मोड" title="उज्यालो/अँध्यारो मोड">🌙</button>
       <button class="theme-btn desk-only" id="fxBtn" onclick="toggleFx()" aria-label="पृष्ठभूमि प्रभाव" title="पृष्ठभूमि प्रभाव चालु/बन्द" aria-pressed="true">✨</button>
       <button class="icon-btn" id="scrollModeBtn" type="button" onclick="toggleScrollMode()" aria-pressed="false" aria-label="स्वतः स्क्रोल सुरु गर्न थिच्नुहोस्" title="स्वतः स्क्रोल सुरु गर्न थिच्नुहोस्"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>
@@ -2399,6 +2612,7 @@ html[data-fx="off"] .gp { display: none; }
       <button class="tab-menu-close" onclick="closeTabMenu()" aria-label="बन्द गर्नुहोस्">✕</button>
     </div>
     <div class="tab-menu-grid" id="tabMenuGrid"></div>
+    <a class="menu-artha-link" href="bhavartha.html">📖 अलग्गै शब्दार्थ–भावार्थ पृष्ठ खोल्नुहोस्</a>
   </div>
 </div>
 
@@ -2754,7 +2968,7 @@ function stopSpeedHold() {
 })();
 
 // यी तत्वहरूमा छुँदा अटो-स्क्रोल टगल/गति-पाना/ट्याब-स्वाइप सक्रिय हुँदैन
-const UI_SEL = '.app-header, .tab-nav-shell, .qi, .fab, .sidebar, .toc, .tab-menu-overlay, .banner-ctl';
+const UI_SEL = '.app-header, .tab-nav-shell, .qi, .fab, .sidebar, .toc, .tab-menu-overlay, .banner-ctl, .view-toggle, .bv-actions, .sb-artha-link, .menu-artha-link';
 let touchStartTarget = null;
 
 // डेस्कटप: पाठ चुन्न/कपी गर्दा अटो-स्क्रोल नछेडियोस् भनेर क्लिक-टगल हटाइयो;
@@ -3411,5 +3625,185 @@ document.addEventListener('keydown', (e) => {
 });
 </script>
 <script src="features.js"></script>
+<script src="bhavartha-data/01-prarthana.js"></script>
+<script src="bhavartha-data/02-anandalahari.js"></script>
+<script src="bhavartha-data/03-shivaguru-shiva.js"></script>
+<script src="bhavartha-data/04-shiva-major.js"></script>
+<script src="bhavartha-data/05-tandav.js"></script>
+<script src="bhavartha-data/06-saraswati-lakshmi.js"></script>
+<script src="bhavartha-data/07-kshama-shanti.js"></script>
+<script>
+// ── श्लोक / श्लोक+भावार्थ टोगल (मुख्य पृष्ठमै पदच्छेद र पूर्ण भावार्थ) ──
+(() => {
+  'use strict';
+  const VIEW_KEY = 'stotra-view-mode';
+  const toDev = n => String(n).replace(/\d/g, d => '०१२३४५६७८९'[d]);
+  const mk = (tag, cls, txt) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined && txt !== null) e.textContent = txt;
+    return e;
+  };
+  const renderSanskrit = (target, text) => {
+    String(text || '').split(/(ॐ)/g).forEach(part => {
+      if (part === 'ॐ') target.appendChild(mk('span', 'om', 'ॐ'));
+      else target.appendChild(document.createTextNode(part));
+    });
+  };
+
+  // Index BHAVARTHA_DATA by stotra ID for O(1) lookup
+  const byId = new Map();
+  (Array.isArray(window.BHAVARTHA_DATA) ? window.BHAVARTHA_DATA : []).forEach(s => {
+    if (s && s.id && Array.isArray(s.verses) && s.verses.length) byId.set(s.id, s);
+  });
+
+  function buildInlineBhavartha(block, data) {
+    if (block.dataset.bvBuilt === '1') return;
+    const wrap = mk('div', 'bhavartha-inline');
+
+    data.verses.forEach(v => {
+      const card = mk('div', 'bv-card');
+
+      // Card header (verse label + copy button)
+      const head = mk('div', 'bv-head');
+      head.appendChild(mk('span', 'bv-badge', v.label || ('श्लोक ' + v.num)));
+      const acts = mk('div', 'bv-actions');
+      const copyBtn = mk('button', 'bv-copy-btn', '📋 कपी');
+      copyBtn.type = 'button';
+      copyBtn.setAttribute('aria-label', 'श्लोक र भावार्थ कपी गर्नुहोस्');
+      copyBtn.addEventListener('click', async e => {
+        e.stopPropagation();
+        const txt = `${data.title} (${v.label || 'श्लोक ' + v.num})\n\n${v.text}\n\nभावार्थ:\n${v.bhavartha}`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          copyBtn.classList.add('copied');
+          copyBtn.textContent = '✓ कपी भयो';
+          setTimeout(() => { copyBtn.classList.remove('copied'); copyBtn.textContent = '📋 कपी'; }, 1800);
+        } catch {}
+      });
+      acts.appendChild(copyBtn);
+      head.appendChild(acts);
+      card.appendChild(head);
+
+      // 1. Original Sanskrit verse
+      const sk = mk('div', 'bv-sanskrit');
+      sk.setAttribute('lang', 'sa');
+      renderSanskrit(sk, v.text);
+      card.appendChild(sk);
+
+      // 2. Word-by-word meanings (पदच्छेद तथा शब्दार्थ)
+      if (Array.isArray(v.words) && v.words.length) {
+        const wWrap = mk('div', 'bv-words');
+        const kicker = mk('div', 'bv-kicker');
+        kicker.append(mk('span', '', 'पदच्छेद तथा शब्दार्थ'), mk('span', '', toDev(v.words.length) + ' पद'));
+        const grid = mk('div', 'bv-word-grid');
+        v.words.forEach(([wSk, wNe]) => {
+          const item = mk('div', 'bv-word-item');
+          item.append(mk('span', 'bv-w-sk', wSk), mk('span', 'bv-w-ne', wNe));
+          grid.appendChild(item);
+        });
+        wWrap.append(kicker, grid);
+        card.appendChild(wWrap);
+      }
+
+      // 3. Complete Bhavartha at the END of each verse
+      const mBox = mk('div', 'bv-meaning');
+      mBox.append(mk('div', 'bv-m-label', '✦ पूर्ण भावार्थ'), mk('p', 'bv-m-text', v.bhavartha));
+      if (v.note) {
+        const nt = mk('div', 'bv-note');
+        nt.append(mk('strong', '', 'विशेष: '), document.createTextNode(v.note));
+        mBox.appendChild(nt);
+      }
+      card.appendChild(mBox);
+
+      wrap.appendChild(card);
+    });
+
+    // Insert right after .mantra-label (or .shloka) so .block-tools stays neatly at the bottom
+    const anchor = block.querySelector('.mantra-label');
+    if (anchor && anchor.nextSibling) block.insertBefore(wrap, anchor.nextSibling);
+    else block.appendChild(wrap);
+
+    block.classList.add('has-bv');
+    block.dataset.bvBuilt = '1';
+  }
+
+  function hydrateAllVisible() {
+    const scope = document.body.classList.contains('full-path')
+      ? document
+      : (document.querySelector('.stotra-section.active') || document);
+    scope.querySelectorAll('.mantra-block[id]').forEach(block => {
+      const data = byId.get(block.id);
+      if (data) buildInlineBhavartha(block, data);
+    });
+  }
+
+  // Keep user anchored near the same stotra block when toggling modes
+  function findCurrentBlock() {
+    const blocks = Array.from(document.querySelectorAll('.mantra-block')).filter(b => b.offsetParent !== null);
+    return blocks.find(b => b.getBoundingClientRect().bottom > 180) || blocks[0] || null;
+  }
+
+  function setViewMode(mode, save = true, keepAnchor = false) {
+    const next = mode === 'bhavartha' ? 'bhavartha' : 'shloka';
+    const anchorBlock = keepAnchor ? findCurrentBlock() : null;
+    const anchorTopBefore = anchorBlock ? anchorBlock.getBoundingClientRect().top : 0;
+
+    if (next === 'bhavartha') hydrateAllVisible();
+    document.documentElement.setAttribute('data-view', next);
+    document.querySelectorAll('.vt-btn').forEach(btn => {
+      const on = btn.dataset.view === next;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    if (save) {
+      try { localStorage.setItem(VIEW_KEY, next); } catch {}
+    }
+
+    if (anchorBlock && anchorBlock.offsetParent !== null) {
+      requestAnimationFrame(() => {
+        const delta = anchorBlock.getBoundingClientRect().top - anchorTopBefore;
+        if (Math.abs(delta) > 4) window.scrollBy(0, delta);
+      });
+    }
+    if (next === 'shloka' && typeof window.fitShlokas === 'function') {
+      requestAnimationFrame(window.fitShlokas);
+    }
+    if (typeof window.updateSpy === 'function') {
+      requestAnimationFrame(window.updateSpy);
+    }
+  }
+  window.setViewMode = setViewMode;
+
+  document.querySelectorAll('.vt-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      setViewMode(btn.dataset.view, true, true);
+    });
+  });
+
+  // Hydrate newly opened tabs lazily when in bhavartha mode
+  const prevTabChanged = window.onTabChanged;
+  window.onTabChanged = function () {
+    if (typeof prevTabChanged === 'function') prevTabChanged.apply(this, arguments);
+    if (document.documentElement.getAttribute('data-view') === 'bhavartha') {
+      hydrateAllVisible();
+    }
+  };
+
+  // Also hydrate all blocks when user enters full-path mode
+  document.addEventListener('click', () => {
+    if (document.documentElement.getAttribute('data-view') === 'bhavartha' &&
+        document.body.classList.contains('full-path')) {
+      hydrateAllVisible();
+    }
+  });
+
+  // Restore saved preference (default: 'shloka')
+  let saved = 'shloka';
+  try { saved = localStorage.getItem(VIEW_KEY) || 'shloka'; } catch {}
+  setViewMode(saved, false, false);
+})();
+</script>
 </body>
 </html>
