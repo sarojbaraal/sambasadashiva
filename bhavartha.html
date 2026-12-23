@@ -882,9 +882,6 @@ body[data-mode="chant"] .verse-card { margin-bottom: 14px; }
     <span>प्रत्येक श्लोकको पदच्छेद र नेपाली भावार्थ</span>
   </div>
   <div class="topbar-actions">
-    <button class="tb-btn" type="button" id="searchBtn" aria-label="श्लोक वा अर्थ खोज्नुहोस्" title="खोज्नुहोस् (/)">
-      🔍 <span class="desktop-only" style="font-size:0.78rem">खोज</span>
-    </button>
     <div class="ctl-pill" role="group" aria-label="अक्षर आकार">
       <button class="tb-btn" type="button" data-font="-1" aria-label="अक्षर घटाउनुहोस्">अ−</button>
       <span class="val" id="fontVal">100%</span>
@@ -957,21 +954,6 @@ body[data-mode="chant"] .verse-card { margin-bottom: 14px; }
   </div>
 </div>
 
-<!-- Bilingual Search Modal -->
-<div class="overlay search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="श्लोक वा शब्द खोज्नुहोस्">
-  <div class="sheet search-sheet">
-    <div class="sheet-head">
-      <span>🔍 श्लोक, शब्द वा भावार्थ खोज्नुहोस्</span>
-      <button class="sheet-close" type="button" id="searchClose" aria-label="बन्द गर्नुहोस्">✕</button>
-    </div>
-    <div class="search-box">
-      <input class="search-input" type="search" id="searchInput" placeholder="जस्तै: गङ्गा, कमल, मृत्यु, करुणा, गुरु, रावण, शान्ति..." autocomplete="off">
-    </div>
-    <div class="search-results" id="searchResults">
-      <div class="search-empty">देवनागरीमा कुनै पनि संस्कृत वा नेपाली शब्द लेख्नुहोस्।</div>
-    </div>
-  </div>
-</div>
 
 <!-- Modular Data Files (Works seamlessly over HTTP and local file://) -->
 <script src="bhavartha-data/01-prarthana.js"></script>
