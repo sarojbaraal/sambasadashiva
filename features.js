@@ -60,35 +60,16 @@ function go(id) {
   setTimeout(() => b.scrollIntoView({ block: 'center' }), 250);
 }
 
-/* लिङ्क र भावार्थ बटन */
-blocks.forEach(b => {
-  if (!b.id || !titleOf(b)) return;
-  const row = el('div', 'block-tools'), link = el('button', '', '🔗 लिङ्क');
-  link.onclick = async () => {
-    const url = location.origin + location.pathname + '#' + b.id;
-    try { await navigator.clipboard.writeText(url); link.textContent = '✓ कपी भयो'; }
-    catch { location.hash = b.id; link.textContent = 'ठेगाना-पट्टीबाट कपी गर्नुहोस्'; }
-    setTimeout(() => link.textContent = '🔗 लिङ्क', 2500);
-  };
-  row.append(link);
-  const m = MEANING[titleOf(b)];
-  if (m) {
-    const d = el('details', 'meaning');
-    d.append(el('summary', '', 'भावार्थ'), el('p', '', m), el('small', '', 'AI ले तयार पारेको सरल भावार्थ; विद्वान्‌सँग रुजु गर्नुहोस्।'));
-    b.append(d);
-  }
-  b.append(row);
-});
+/* लिङ्क र भावार्थ बटन (हटाइएको — मुख्य पृष्ठको सफा पाठ र श्लोक+भावार्थ टोगलले प्रतिस्थापित) */
 
-/* साधन-पाना: खोज, पूरा पाठ, अभिलेख */
-const fab = el('button', 'tool-fab', '🔍'); fab.setAttribute('aria-label', 'खोज, पूरा पाठ र अभिलेख');
+/* साधन-पाना (अन्तिम लिङ्क/पूर्ण-पाठ व्यवस्थापनका लागि मात्र — 🔍 बटन हटाइएको) */
 const dlg = el('dialog', 'tool-dlg');
 const close = el('button', 'tool-close', '✕'); close.setAttribute('aria-label', 'बन्द गर्नुहोस्');
 const input = el('input'); input.type = 'search'; input.placeholder = 'स्तोत्र वा श्लोकको शब्द खोज्नुहोस्';
 input.setAttribute('aria-label', input.placeholder);
 const results = el('div', 'tool-results'), fullBtn = el('button', 'tool-main'), doneBtn = el('button', 'tool-main'), stats = el('p');
 dlg.append(close, input, results, fullBtn, el('h3', '', 'नित्य पाठ अभिलेख'), stats, doneBtn);
-document.body.append(fab, dlg);
+document.body.append(dlg);
 
 const key = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-');
 function record() {
@@ -116,7 +97,6 @@ input.oninput = () => {
   });
   if (!hits.length) results.append(el('p', '', 'भेटिएन। अर्को शब्द देवनागरीमा लेख्नुहोस्।'));
 };
-fab.onclick = () => { record(); dlg.showModal(); };
 close.onclick = () => dlg.close();
 fullBtn.onclick = () => { dlg.close(); setFull(!document.body.classList.contains('full-path')); };
 document.addEventListener('click', e => {
