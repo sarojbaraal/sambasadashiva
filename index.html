@@ -1608,6 +1608,44 @@ const shlokasData = [
   .bv-note strong { color: var(--deep-red); }
   html[data-theme="dark"] .bv-note strong { color: var(--gold-light); }
 
+  /* खोल्न/बन्द गर्न मिल्ने खण्ड */
+  .bhavartha-inline summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; margin: 0; cursor: pointer; list-style: none; }
+  .bhavartha-inline summary::-webkit-details-marker { display: none; }
+  .bhavartha-inline summary::after { content: '▸'; margin-left: auto; transition: transform .15s; }
+  .bhavartha-inline details[open] > summary::after { transform: rotate(90deg); }
+  .bhavartha-inline .bv-words, .bhavartha-inline .bv-meaning { padding-top: 4px; padding-bottom: 6px; }
+  .bhavartha-inline details[open] { padding-bottom: 14px; }
+
+  /* श्लोक+भावार्थ: तस्बिर लुकाउने (शीर्षक र नियन्त्रण बटन रहन्छन्) */
+  html[data-view="bhavartha"] .deity-banner { height: auto; position: relative !important; top: auto !important; }
+  html[data-view="bhavartha"] .deity-banner img { display: none; }
+  html[data-view="bhavartha"] .deity-banner .banner-overlay { position: static; background: none; padding: 12px 16px 16px; }
+  html[data-view="bhavartha"] .deity-banner .banner-ctl-row { position: static; margin-top: 10px; display: flex; justify-content: space-between; gap: 8px; }
+  @media (min-width: 1024px) { html[data-view="bhavartha"] .deity-banner .banner-ctl-row { display: none; } }
+
+  /* ठूलो स्क्रिन: चौडा पढ्ने क्षेत्र र ठूलो अक्षर */
+  @media (min-width: 1200px) {
+    html[data-view="bhavartha"] .content-area { max-width: 1040px; }
+    html[data-view="bhavartha"] .bv-sanskrit { font-size: calc(1.45rem * var(--font-scale, 1)); }
+    html[data-view="bhavartha"] .bv-m-text { font-size: calc(1.15rem * var(--font-scale, 1)); line-height: 1.9; }
+    html[data-view="bhavartha"] .bv-w-sk, html[data-view="bhavartha"] .bv-w-ne { font-size: calc(1rem * var(--font-scale, 1)); }
+  }
+
+  /* भावार्थ दृश्य: पातलो फ्रेम (पढ्ने चौडाइ बढाउन) */
+  @media (max-width: 600px) {
+    html[data-view="bhavartha"] .mantra-block.has-bv { margin-left: 4px; margin-right: 4px; padding-left: 6px; padding-right: 6px; }
+  }
+
+  /* पढ्ने सेटिङ (Aa) — भावार्थ दृश्यमा मात्र */
+  .rd-fab, .rd-panel { display: none; position: fixed; left: 14px; z-index: 300; border: 1px solid var(--gold); background: #4a1010; color: #F4DFA8; font-family: 'Noto Sans Devanagari', sans-serif; }
+  .rd-fab { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; border-radius: 50%; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .rd-panel { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); width: 230px; padding: 10px; border-radius: 14px; flex-direction: column; gap: 8px; }
+  .rd-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .85rem; }
+  .rd-panel button { min-width: 44px; min-height: 40px; border-radius: 10px; border: 1px solid var(--gold-soft); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  html[data-view="bhavartha"] .rd-fab { display: block; }
+  html[data-view="bhavartha"] .rd-panel.open { display: flex; }
+  @media (min-width: 1024px) { .rd-fab, .rd-panel { left: auto; right: 24px; } .rd-fab { bottom: 84px; } .rd-panel { bottom: 140px; } }
+
   /* Sidebar / Menu link to standalone bhavartha.html */
   .sb-artha-link {
     margin-top: 10px;
@@ -2509,25 +2547,6 @@ html[data-fx="off"] .gp { display: none; }
   .deity-banner, .deity-banner img { height: 120px; }
 }
 
-.path-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--gold-light); transform-origin: left; transform: scaleX(0); z-index: 1000; pointer-events: none; display: none; }
-.full-path .path-bar { display: block; }
-.full-path .stotra-section { display: block; }
-.full-path .deity-banner { position: relative; top: auto; }
-.block-tools { display: flex; justify-content: flex-end; }
-.block-tools button, .meaning summary { min-height: 40px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; opacity: .85; }
-.meaning { margin-top: 12px; line-height: 1.8; position: relative; z-index: 1; }
-.meaning small { opacity: .75; }
-.block-tools { position: relative; z-index: 1; }
-.tool-fab { position: fixed; left: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: var(--deep-red); color: #fff; font-size: 1.2rem; z-index: 200; cursor: pointer; }
-.full-path .qi { display: none; }
-.tool-dlg { margin: auto; width: min(440px, 92vw); max-height: 85vh; padding: 16px; border: 2px solid var(--gold); border-radius: 16px; background: #fff8e8; color: #2c1a0a; font-family: 'Noto Sans Devanagari', sans-serif; }
-[data-theme="dark"] .tool-dlg { background: #2a1b0c; color: #f5e6c8; }
-.tool-dlg::backdrop { background: #0009; }
-.tool-dlg input, .tool-dlg button { font: inherit; min-height: 44px; border-radius: 10px; border: 1px solid var(--gold); background: transparent; color: inherit; padding: 8px 12px; }
-.tool-dlg input, .tool-main, .tool-results button { width: 100%; margin-top: 8px; }
-.tool-results button { text-align: left; }
-.tool-close { float: right; min-width: 44px; }
-.tool-dlg input { clear: both; }
 </style>
 </head>
 <body>
@@ -2968,7 +2987,7 @@ function stopSpeedHold() {
 })();
 
 // यी तत्वहरूमा छुँदा अटो-स्क्रोल टगल/गति-पाना/ट्याब-स्वाइप सक्रिय हुँदैन
-const UI_SEL = '.app-header, .tab-nav-shell, .qi, .fab, .sidebar, .toc, .tab-menu-overlay, .banner-ctl, .view-toggle, .bv-actions, .sb-artha-link, .menu-artha-link';
+const UI_SEL = '.app-header, .tab-nav-shell, .qi, .fab, .sidebar, .toc, .tab-menu-overlay, .banner-ctl, .view-toggle, .bv-actions, .sb-artha-link, .menu-artha-link, .rd-fab, .rd-panel';
 let touchStartTarget = null;
 
 // डेस्कटप: पाठ चुन्न/कपी गर्दा अटो-स्क्रोल नछेडियोस् भनेर क्लिक-टगल हटाइयो;
@@ -3657,6 +3676,11 @@ document.addEventListener('keydown', (e) => {
     if (s && s.id && Array.isArray(s.verses) && s.verses.length) byId.set(s.id, s);
   });
 
+  // शब्दार्थ सबै खुला/बन्द — रोजाइ सम्झिन्छ
+  const WORDS_KEY = 'stotra-words-open';
+  let wordsOpen = false;
+  try { wordsOpen = localStorage.getItem(WORDS_KEY) === '1'; } catch {}
+
   function buildInlineBhavartha(block, data) {
     if (block.dataset.bvBuilt === '1') return;
     const wrap = mk('div', 'bhavartha-inline');
@@ -3693,8 +3717,9 @@ document.addEventListener('keydown', (e) => {
 
       // 2. Word-by-word meanings (पदच्छेद तथा शब्दार्थ)
       if (Array.isArray(v.words) && v.words.length) {
-        const wWrap = mk('div', 'bv-words');
-        const kicker = mk('div', 'bv-kicker');
+        const wWrap = mk('details', 'bv-words');
+        wWrap.open = wordsOpen;
+        const kicker = mk('summary', 'bv-kicker');
         kicker.append(mk('span', '', 'पदच्छेद तथा शब्दार्थ'), mk('span', '', toDev(v.words.length) + ' पद'));
         const grid = mk('div', 'bv-word-grid');
         v.words.forEach(([wSk, wNe]) => {
@@ -3707,8 +3732,9 @@ document.addEventListener('keydown', (e) => {
       }
 
       // 3. Complete Bhavartha at the END of each verse
-      const mBox = mk('div', 'bv-meaning');
-      mBox.append(mk('div', 'bv-m-label', '✦ पूर्ण भावार्थ'), mk('p', 'bv-m-text', v.bhavartha));
+      const mBox = mk('details', 'bv-meaning');
+      mBox.open = true;
+      mBox.append(mk('summary', 'bv-m-label', '✦ पूर्ण भावार्थ'), mk('p', 'bv-m-text', v.bhavartha));
       if (v.note) {
         const nt = mk('div', 'bv-note');
         nt.append(mk('strong', '', 'विशेष: '), document.createTextNode(v.note));
@@ -3737,6 +3763,44 @@ document.addEventListener('keydown', (e) => {
       if (data) buildInlineBhavartha(block, data);
     });
   }
+
+  // पढ्ने सेटिङ प्यानल
+  const fab = mk('button', 'rd-fab', 'Aa');
+  fab.type = 'button';
+  fab.setAttribute('aria-label', 'पढ्ने सेटिङ');
+  fab.setAttribute('aria-expanded', 'false');
+  const panel = mk('div', 'rd-panel');
+  const stepRow = (label, attr) => {
+    const row = mk('div', 'rd-row');
+    const make = (step, txt) => {
+      const b = mk('button', '', txt);
+      b.type = 'button';
+      b.setAttribute(attr, step);
+      b.setAttribute('aria-label', label + (step > 0 ? ' बढाउनुहोस्' : ' घटाउनुहोस्'));
+      return b;
+    };
+    row.append(make(-1, '−'), mk('span', '', label), make(1, '+'));
+    return row;
+  };
+  const allBtn = mk('button');
+  allBtn.type = 'button';
+  const labelAll = () => { allBtn.textContent = wordsOpen ? 'सबै शब्दार्थ बन्द गर्नुहोस्' : 'सबै शब्दार्थ खोल्नुहोस्'; };
+  allBtn.addEventListener('click', () => {
+    wordsOpen = !wordsOpen;
+    try { localStorage.setItem(WORDS_KEY, wordsOpen ? '1' : '0'); } catch {}
+    const anchor = findCurrentBlock();
+    const before = anchor ? anchor.getBoundingClientRect().top : 0;
+    document.querySelectorAll('details.bv-words').forEach(d => { d.open = wordsOpen; });
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+    labelAll();
+  });
+  labelAll();
+  panel.append(stepRow('अक्षर', 'data-font-step'), stepRow('गति', 'data-speed-step'), allBtn);
+  fab.addEventListener('click', () => fab.setAttribute('aria-expanded', String(panel.classList.toggle('open'))));
+  document.addEventListener('click', e => {
+    if (!panel.contains(e.target) && e.target !== fab) { panel.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); }
+  });
+  document.body.append(fab, panel);
 
   // Keep user anchored near the same stotra block when toggling modes
   function findCurrentBlock() {

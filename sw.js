@@ -1,5 +1,5 @@
 // ── Service Worker for Daily Stotra Path PWA ──
-const CACHE_NAME = 'stotra-app-v12';
+const CACHE_NAME = 'stotra-app-v13';
 const PRECACHE_ASSETS = [
   './',
   'features.js',
@@ -33,7 +33,7 @@ const PRECACHE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS.map((u) => new Request(u, { cache: 'reload' }))))
   );
   self.skipWaiting();
 });
@@ -49,7 +49,7 @@ self.addEventListener('activate', (event) => {
 
 // नेटवर्कबाट ल्याएर सफल भए क्यासमा राख्ने
 function fetchAndCache(event) {
-  return fetch(event.request).then((res) => {
+  return fetch(event.request, event.request.mode === 'navigate' ? undefined : { cache: 'no-cache' }).then((res) => {
     if (res.ok || res.type === 'opaque') {
       const copy = res.clone();
       event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)));
@@ -73,6 +73,12 @@ self.addEventListener('fetch', (event) => {
           .then((hit) => hit || caches.match('./'))
       )
     );
+    return;
+  }
+
+  // JS/JSON: पहिले नेटवर्क (पुरानो कोड नअड्कियोस्), अफलाइन भए क्यास
+  if (url.origin === self.location.origin && /\.(js|json)$/.test(url.pathname)) {
+    event.respondWith(fetchAndCache(event).catch(() => caches.match(req)));
     return;
   }
 

@@ -954,6 +954,21 @@ body[data-mode="chant"] .verse-card { margin-bottom: 14px; }
   </div>
 </div>
 
+<!-- Bilingual Search Modal -->
+<div class="overlay search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="श्लोक वा शब्द खोज्नुहोस्">
+  <div class="sheet search-sheet">
+    <div class="sheet-head">
+      <span>🔍 श्लोक, शब्द वा भावार्थ खोज्नुहोस्</span>
+      <button class="sheet-close" type="button" id="searchClose" aria-label="बन्द गर्नुहोस्">✕</button>
+    </div>
+    <div class="search-box">
+      <input class="search-input" type="search" id="searchInput" placeholder="जस्तै: गङ्गा, कमल, मृत्यु, करुणा, गुरु, रावण, शान्ति..." autocomplete="off">
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">देवनागरीमा कुनै पनि संस्कृत वा नेपाली शब्द लेख्नुहोस्।</div>
+    </div>
+  </div>
+</div>
 
 <!-- Modular Data Files (Works seamlessly over HTTP and local file://) -->
 <script src="bhavartha-data/01-prarthana.js"></script>
@@ -1379,7 +1394,7 @@ body[data-mode="chant"] .verse-card { margin-bottom: 14px; }
     setTimeout(() => searchInput.focus(), 60);
   };
   const closeSearch = () => searchOverlay.classList.remove('open');
-  $('#searchBtn').addEventListener('click', openSearch);
+  $('#searchBtn')?.addEventListener('click', openSearch);
   $('#searchClose').addEventListener('click', closeSearch);
   searchOverlay.addEventListener('click', e => { if (e.target === searchOverlay) closeSearch(); });
 
